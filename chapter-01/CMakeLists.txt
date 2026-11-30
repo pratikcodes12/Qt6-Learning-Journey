@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.19)
+project(Hello_world LANGUAGES CXX)
+
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core)
+
+qt_standard_project_setup()
+
+qt_add_executable(Hello_world
+    main.cpp
+)
+
+target_link_libraries(Hello_world
+    PRIVATE
+        Qt::Core
+)
+
+install(TARGETS Hello_world
+    BUNDLE DESTINATION .
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
