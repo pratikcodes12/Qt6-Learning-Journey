@@ -8,9 +8,11 @@ public:
     Employee() {
         d = new EmployeeData();
     }
-    Employee(int id, const QString& name) {
-        d = new EmployeeData();
-        setId(id);
+    Employee(int id, const QString& name)
+        : d(new EmployeeData())
+    {
+        d->id = id;
+        d->name = name;
     }
     Employee(const Employee& other) : d(other.d) {}
 

@@ -58,7 +58,7 @@ void e3() {
     qDebug() << "Creating emp1";
     Employee e1(123, "John");
 
-    qDebug() << "Coping emp1 to emp2";
+    qDebug() << "Copying emp1 to emp2";
     Employee e2 = e1;
 
     qDebug() << "Modify emp1";
@@ -103,34 +103,27 @@ void e5() {
     sharedPtr.clear();
 
     if (weakPtr.isNull()) {
-        qDebug() << "The object has beed deleted";
+        qDebug() << "The object has been deleted";
     }
 }
 
 void e6() {
-    std::unique_ptr<MyObject> ptr(new MyObject("abc"));
+    auto ptr = std::make_unique<MyObject>("abc");
     MyObject* ptr2 = ptr.release();
 
     qDebug() << ptr2->a;
     delete ptr2;
 }
 void e7() {
-    std::unique_ptr<MyObject> arr(new MyObject[5]);
-    for (int i = 0; i < 5 ; i++) {
-        arr.get()[i].a = "obj #" + QString::number(i);
+    auto arr = std::make_unique<MyObject[]>(5);
+
+    for (std::size_t i = 0; i < 5; ++i) {
+        arr[i].a = "obj #" + QString::number(static_cast<quint64>(i));
     }
 
-    for (int i = 0; i < 5 ; i++) {
-        qDebug() << arr.get()[i].a;
+    for (std::size_t i = 0; i < 5; ++i) {
+        qDebug() << arr[i].a;
     }
-
-    MyObject* rawArr = arr.release();
-
-    for (int i = 0; i < 5 ; i++) {
-        qDebug() << rawArr[i].a;
-    }
-
-    delete[] rawArr;
 }
 
 int main(int argc, char *argv[])
