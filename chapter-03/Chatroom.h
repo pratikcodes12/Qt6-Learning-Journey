@@ -18,7 +18,7 @@ public:
     ~ChatRoom();
 
 private slots:
-    void onMassageReceived(const QString& SenderUsername, const QString& massage);
+    void onMessageReceived(const QString& SenderUsername, const QString& message);
 
 private:
     QList<User*> m_users;

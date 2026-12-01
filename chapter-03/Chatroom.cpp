@@ -8,8 +8,14 @@ ChatRoom::ChatRoom(QObject *parent)
 
 void ChatRoom::addUser(const QString &userName)
 {
-    User* newUser = new User(userName);
-    connect(newUser, User::massageSent, this, ChatRoom::onMassageReceived);
+    if (findChild<User*>(userName))
+    {
+        qInfo() << userName << " is already in the ChatRoom.";
+        return;
+    }
+
+    User* newUser = new User(userName, this);
+    connect(newUser, &User::messageSent, this, &ChatRoom::onMessageReceived);
 
     m_users.append(newUser);
     qInfo() << userName <<" Joined the ChatRoom.";
@@ -38,7 +44,7 @@ ChatRoom::~ChatRoom()
     m_users.clear();
 }
 
-void ChatRoom::onMassageReceived(const QString &SenderUsername, const QString &massage)
+void ChatRoom::onMessageReceived(const QString &SenderUsername, const QString &message)
 {
-    qInfo() << SenderUsername << ":" << massage;
+    qInfo() << SenderUsername << ":" << message;
 }

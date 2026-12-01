@@ -1,17 +1,17 @@
 #include "User.h"
 
-User::User(QString userName, QObject *parent)
+User::User(const QString& userName, QObject *parent)
     : m_userName(userName), QObject{parent}
 {
     setObjectName(userName);
 }
 
-QString User::userName()
+const QString& User::userName() const
 {
     return m_userName;
 }
 
-void User::sendMassage(const QString &massage)
+void User::sendMessage(const QString &message)
 {
-    emit massageSent(m_userName, massage);
+    emit messageSent(m_userName, message);
 }

@@ -8,15 +8,15 @@ class User : public QObject
 {
     Q_OBJECT
 public:
-    explicit User(QString userName, QObject *parent = nullptr);
+    explicit User(const QString& userName, QObject *parent = nullptr);
 
-    QString userName();
+    const QString& userName() const;
 
 signals:
-    void massageSent(const QString& SenderUsername, const QString& massage);
+    void messageSent(const QString& SenderUsername, const QString& message);
 
 public slots:
-    void sendMassage(const QString& massage);
+    void sendMessage(const QString& message);
 
 private:
     QString m_userName;

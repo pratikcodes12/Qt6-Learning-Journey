@@ -1,5 +1,5 @@
 #include "User.h"
-#include "ChatRoom.h"
+#include "Chatroom.h"
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -7,6 +7,12 @@
 
 void printUser(User* user)
 {
+    if(!user)
+    {
+        qInfo() << "User is NULL";
+        return;
+    }
+
     qInfo() <<"User Info \n\tObject Name:"
             << user->objectName() <<"\n\tUsername:"
             << user->userName()   << "\n\tParent"
@@ -14,9 +20,7 @@ void printUser(User* user)
 
     const QObjectList& usersList = user->children();
     for(int i=0;i<usersList.length();i++)
-    {
         qInfo() << "\tChild #" << (i+1) << ":" << usersList[i]->objectName();
-    }
 }
 
 int main(int argc, char *argv[])
@@ -40,9 +44,9 @@ int main(int argc, char *argv[])
     auto* Snax = chatRoom.findChild<User*>("Snax");
     auto* Rega = chatRoom.findChild<User*>("Rega");
 
-    if(Alice) Alice->sendMassage("Hello");
-    if(Snax) Alice->sendMassage("Hello");
-    if(Rega) Alice->sendMassage("Hii");
+    if(Alice) Alice->sendMessage("Hello");
+    if(Snax) Snax->sendMessage("Hello");
+    if(Rega) Rega->sendMessage("Hii");
 
     chatRoom.removeUser("Alice");
     chatRoom.removeUser("Snax");
