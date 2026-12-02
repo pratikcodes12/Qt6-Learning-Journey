@@ -18,6 +18,8 @@ chapter-x
 - **`chapter-01`**: Hellow World
 - **`chapter-02`**: QObject and MOC
 - **`chapter-03`**: More about QObject
+- **`chapter-04`**: Smart Pointer
+- **`chapter-05`**: QString
 
 
 ## Technologies
