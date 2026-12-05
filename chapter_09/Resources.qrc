@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>assets/Insta.png</file>
+        <file>assets/media.png</file>
+        <file>assets/Youtube.png</file>
+    </qresource>
+    <qresource prefix="/avatars">
+        <file>assets/P_icon.png</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file>assets/Kapal.ttf</file>
+    </qresource>
+    <qresource prefix="/new/prefix1"/>
+</RCC>

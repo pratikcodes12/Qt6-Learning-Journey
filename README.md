@@ -23,6 +23,7 @@ chapter-x
 - **`chapter-06`**: QLating1String and QStringView
 - **`chapter-07`**: Introduction to QtQuick & QML
 - **`chapter-08`**: Full QML and C++ Integration Tutorial
+- **`chapter-09`**: Resource System
 
 
 ## Technologies
