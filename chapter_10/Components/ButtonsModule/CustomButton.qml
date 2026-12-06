@@ -6,50 +6,35 @@ Item {
     width: btnWidth
     height: btnHeight
 
-    property alias btnWidth: rect.width
-    property alias btnHeight: rect.height
-
-    property alias bgColor: rect.color
-    property alias textColor: sharedAlias.color
-    Rectangle {id: sharedAlias}
-
+    property real btnWidth: 200
+    property real btnHeight: 40
+    property color bgColor: "#5c85ff"
+    property color textColor: "#ffffff"
     property alias text: buttonText.text
 
     signal clicked()
 
-    property color storedBgColor
-    property color storedTextColor
-    Component.onCompleted: {
-        storedBgColor = bgColor
-        storedTextColor = textColor
-    }
-
     Rectangle {
         id: rect
+        anchors.fill: parent
         radius: 10
         border.width: 2
-        border.color: sharedAlias.color
+        border.color: mouseArea.containsMouse ? bgColor : textColor
+        color: mouseArea.containsMouse ? textColor : bgColor
 
         Text {
             id: buttonText
             anchors.centerIn: parent
             font.bold: true
-            font.pixelSize: rect.height - 20
-            color: sharedAlias.color
+            font.pixelSize: Math.max(8, rect.height - 20)
+            color: mouseArea.containsMouse ? bgColor : textColor
         }
 
         MouseArea {
+            id: mouseArea
             anchors.fill: parent
             hoverEnabled: true
             onClicked: root.clicked()
-            onEntered: {
-                root.bgColor = storedTextColor
-                root.textColor = storedBgColor
-            }
-            onExited: {
-                root.textColor = storedTextColor
-                root.bgColor = storedBgColor
-            }
         }
     }
 }
