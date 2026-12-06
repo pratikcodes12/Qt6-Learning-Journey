@@ -8,7 +8,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
-    engine.addImportPath("qrc:/qt/qml/Tutorial_10_Video/");
+    engine.addImportPath("qrc:/qt/qml/chapter_10/");
 
     QObject::connect(
         &engine,
@@ -16,7 +16,7 @@ int main(int argc, char *argv[])
         &app,
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.loadFromModule("Tutorial_10_Video", "Main");
+    engine.loadFromModule("chapter_10", "Main");
 
     return app.exec();
 }
