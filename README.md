@@ -24,7 +24,8 @@ chapter-x
 - **`chapter-07`**: Introduction to QtQuick & QML
 - **`chapter-08`**: Full QML and C++ Integration Tutorial
 - **`chapter-09`**: Resource System
-
+- **`chapter-10`**: QML Modules
+- **`chapter-11`**: Models and Views
 
 ## Technologies
 
